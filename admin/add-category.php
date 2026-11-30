@@ -15,7 +15,13 @@ $folder="itemimg/";
 $new_size = $file_size/1024;  
 $new_file_name = strtolower($file);
 $final_file=str_replace(' ','-',$new_file_name);
-if(move_uploaded_file($file_loc,$folder.$final_file))
+$allowed_ext=array('jpg','jpeg','png','gif','webp');
+$file_ext=strtolower(pathinfo($final_file,PATHINFO_EXTENSION));
+if(!in_array($file_ext,$allowed_ext,true))
+{
+$error='Invalid file type. Only image files are allowed.';
+}
+else if(move_uploaded_file($file_loc,$folder.$final_file))
 {
 $cateimg=$final_file;
 $categry=$_POST['categry'];
